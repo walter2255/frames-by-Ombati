@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frames by Ombati — Cinematic Photography Studio</title>
+<meta name="description" content="Frames by Ombati, a cinematic photography studio in Houston, TX. Weddings, quinceañeras, family and holiday minis, fashion, events and nightlife, corporate, product and real estate photography.">
+<meta property="og:title" content="Frames by Ombati — Cinematic Photography Studio">
+<meta property="og:description" content="Crafting timeless frames of the moments you'll want to relive forever. View packages and book your session.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0c0b; --bg2:#151311; --card:#1b1916; --line:#2c2823;
+    --gold:#d6a74e; --gold2:#f0cf86; --ink:#f4efe6; --mute:#9b9287;
+    --sans:'Archivo',system-ui,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .serif{font-family:var(--serif);font-style:italic}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(13,12,11,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em;font-size:15px}
+  .mark{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--bg);
+        background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 60%,#8a6624);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--gold)}
+  .links{display:flex;gap:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:13px;
+       letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--gold);transition:.2s;cursor:pointer;font-family:var(--sans)}
+  .btn.solid{background:var(--gold);color:var(--bg)}
+  .btn.solid:hover{background:var(--gold2)}
+  .btn.ghost{color:var(--gold);background:transparent}
+  .btn.ghost:hover{background:rgba(214,167,78,.1)}
+  .menu{display:none;background:none;border:0;color:var(--ink);font-size:24px;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:110px 0 90px;text-align:center;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(60% 50% at 50% 0%,rgba(214,167,78,.18),transparent 70%),
+     radial-gradient(40% 40% at 85% 80%,rgba(214,167,78,.07),transparent 70%)}
+  .cam{position:absolute;opacity:.07;stroke:var(--gold);fill:none;stroke-width:1.4}
+  .hero .wrap{position:relative}
+  .hero h1{font-size:clamp(44px,8.5vw,104px);font-weight:900;letter-spacing:.02em;line-height:.95;margin:22px 0 18px}
+  .hero h1 span{color:var(--gold)}
+  .hero .tag{font-size:clamp(20px,2.6vw,28px);color:#d9cfbf;max-width:640px;margin:0 auto 36px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:46px}
+  .chip{border:1px solid rgba(214,167,78,.45);color:var(--gold2);border-radius:999px;padding:7px 15px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;color:var(--mute);text-transform:uppercase;position:absolute;top:-70px;left:24px;right:24px}
+
+  section{padding:96px 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+  .head h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:.01em;line-height:1.05;margin-top:10px}
+  .head p{color:var(--mute);max-width:420px}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .svc button{all:unset;cursor:pointer;background:var(--bg2);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+  .svc button:hover{background:#1e1b17}
+  .svc .wide{grid-column:span 2}
+  .svc .l{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--gold);border:1px solid var(--gold);font-size:15px}
+  .svc h3{font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin-top:22px}
+  .svc p{color:var(--mute);font-size:14px;margin-top:6px}
+  .svc .from{color:var(--gold2);font-size:13px;margin-top:14px;font-weight:600;letter-spacing:.06em}
+
+  /* portfolio */
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:14px}
+  .tile{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;padding:18px}
+  .tile::after{content:"";position:absolute;inset:10px;border:1px solid rgba(240,207,134,.18);border-radius:8px;pointer-events:none}
+  .tile span{position:relative;z-index:1;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:600}
+  .tile .big{position:absolute;right:16px;top:6px;font-size:120px;font-weight:900;color:rgba(255,255,255,.05);line-height:1}
+  .t1{grid-column:span 3;grid-row:span 2;background:linear-gradient(140deg,#3b2a19,#120f0c 70%)}
+  .t2{grid-column:span 3;background:linear-gradient(140deg,#262a2e,#0f1012)}
+  .t3{grid-column:span 2;background:linear-gradient(160deg,#3a2423,#100d0c)}
+  .t4{grid-column:span 1;background:linear-gradient(160deg,#2b2f26,#0f100d)}
+  .t5{grid-column:span 2;background:linear-gradient(160deg,#2a2233,#0e0c11)}
+  .t6{grid-column:span 2;background:linear-gradient(160deg,#30291c,#100e0b)}
+  .t7{grid-column:span 2;background:linear-gradient(160deg,#1f2a2c,#0c0f10)}
+  .note{color:var(--mute);font-size:13px;margin-top:16px}
+
+  /* pricing */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+  .tab{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mute);transition:.2s}
+  .tab:hover{color:var(--ink);border-color:#4a443c}
+  .tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+  .cat-sub{font-size:24px;color:#d9cfbf;margin-bottom:24px}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;position:relative;display:flex;flex-direction:column}
+  .plan.hot{border-color:var(--gold);background:linear-gradient(180deg,#26200f,#1b1916 55%)}
+  .badge{position:absolute;top:-12px;right:22px;background:var(--gold);color:var(--bg);font-size:10px;font-weight:800;letter-spacing:.18em;padding:5px 11px;border-radius:999px}
+  .plan h4{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .price{font-size:44px;font-weight:900;margin:8px 0 18px;color:var(--gold2)}
+  .price small{font-size:15px;font-weight:500;color:var(--mute)}
+  .plan ul{list-style:none;border-top:1px solid var(--line);padding-top:18px;flex:1}
+  .plan li{padding:6px 0 6px 22px;position:relative;font-size:15px;color:#ddd5c8}
+  .plan li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold)}
+  .plan .btn{margin-top:24px;justify-content:center}
+
+  #seasons:not(:empty){margin-bottom:30px}
+  #seasons h5{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+  .seas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  button.sea{all:unset;box-sizing:border-box;cursor:pointer;transition:.2s;display:flex;flex-direction:column;justify-content:flex-start;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2);position:relative}
+  button.sea:hover{border-color:#5a5146}
+  button.sea.sel{outline:2px solid var(--gold2);outline-offset:2px}
+  .sea{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2);position:relative}
+  .sea b{display:block;font-size:15px}
+  .sea i{display:block;font-style:normal;color:var(--gold2);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 6px}
+  .sea span{color:var(--mute);font-size:13px}
+  button.sea.now{border-color:var(--gold);background:linear-gradient(180deg,#26200f,var(--bg2))}
+  button.sea.now::after{content:"BOOKING NOW";position:absolute;top:-10px;right:14px;background:var(--gold);color:var(--bg);font-size:9px;font-weight:800;letter-spacing:.16em;padding:4px 9px;border-radius:999px}
+  .addons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+  .add{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg2)}
+  .add b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  .add span{font-size:22px;font-weight:800;color:var(--gold2)}
+  .fine{color:var(--mute);font-size:13px;margin-top:20px}
+
+  /* booking */
+  .book{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .bookgrid{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+  .contact a,.contact div{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .contact .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);flex:none}
+  .terms{margin-top:28px;padding:20px;border-radius:14px;border:1px dashed rgba(214,167,78,.45);color:#d9cfbf;font-size:14px}
+  form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;display:flex;flex-direction:column;gap:7px}
+  input,select,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;letter-spacing:normal;text-transform:none}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .full{grid-column:1/-1}
+  textarea{min-height:110px;resize:vertical}
+  .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
+  #cal{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .cal-head b{font-size:16px;letter-spacing:.04em}
+  .cal-nav{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+  .cal-nav:disabled{opacity:.25;cursor:default}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-dow{font-size:11px;color:var(--mute);text-align:center;padding:4px 0;letter-spacing:.08em}
+  .cd{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1/1;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);transition:.15s}
+  .cd small{font-size:9px;font-weight:600;letter-spacing:.06em;color:var(--gold2);margin-top:2px}
+  .cd:hover:not(:disabled){border-color:var(--gold)}
+  .cd.sel{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+  .cd.sel small{color:var(--bg)}
+  .cd:disabled{cursor:not-allowed}
+  .cd.past{opacity:.22;background:transparent}
+  .cd.full{background:#26231f;color:#6d665d;border-color:#2c2823;text-decoration:line-through}
+  .cd.full small{color:#6d665d;text-decoration:none}
+  .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--mute)}
+  .cal-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--line)}
+  #done{display:none;grid-column:1/-1;background:var(--bg);border:1px solid var(--gold);border-radius:14px;padding:18px}
+  #done pre{white-space:pre-wrap;font-family:var(--sans);font-size:14px;color:#ddd5c8;margin:12px 0}
+  #done .row{display:flex;gap:10px;flex-wrap:wrap}
+
+  footer{padding:46px 0;color:var(--mute);font-size:13px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .svc{grid-template-columns:repeat(2,1fr)}
+    .plans{grid-template-columns:1fr}
+    .addons{grid-template-columns:repeat(2,1fr)}
+    .seas{grid-template-columns:1fr 1fr}
+    .bookgrid{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .t1{grid-column:span 2;grid-row:span 2}.t2,.t3,.t5,.t6,.t7{grid-column:span 2}.t4{grid-column:span 2}
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px;border-bottom:1px solid var(--line);gap:18px}
+    .links.open{display:flex}
+    .menu{display:block}
+    .nav .btn{display:none}
+    form{grid-template-columns:1fr}
+    section{padding:72px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="mark">F</span>FRAMES BY OMBATI</a>
+    <nav class="links" id="links">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#book">Book</a>
+    </nav>
+    <a href="#book" class="btn solid">Book a session</a>
+    <button class="menu" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <svg class="cam" style="width:420px;right:-60px;top:40px" viewBox="0 0 120 90"><rect x="4" y="18" width="112" height="68" rx="8"/><rect x="34" y="6" width="34" height="14" rx="3"/><circle cx="60" cy="52" r="24"/><circle cx="60" cy="52" r="14"/><rect x="96" y="26" width="12" height="7" rx="2"/></svg>
+  <svg class="cam" style="width:300px;left:-50px;bottom:-30px" viewBox="0 0 120 90"><rect x="4" y="18" width="112" height="68" rx="8"/><rect x="34" y="6" width="34" height="14" rx="3"/><circle cx="60" cy="52" r="24"/><circle cx="60" cy="52" r="14"/></svg>
+  <div class="wrap">
+    <div class="eyebrow">Est. 2019 &nbsp;·&nbsp; 2026 Collection</div>
+    <h1>FRAMES BY<br><span>OMBATI</span></h1>
+    <div class="eyebrow" style="margin-bottom:22px">· Cinematic Photography Studio ·</div>
+    <p class="tag serif">Crafting timeless frames of the moments you'll want to relive forever.</p>
+    <div class="cta">
+      <a href="#book" class="btn solid">Book your session</a>
+      <a href="#pricing" class="btn ghost">View 2026 rates</a>
+    </div>
+    <div class="chips">
+      <span class="chip">Birthdays</span><span class="chip">Family</span><span class="chip">Fashion</span><span class="chip">Modeling</span>
+      <span class="chip">Product</span><span class="chip">Corporate</span><span class="chip">Real Estate</span><span class="chip">Weddings</span><span class="chip">Events &amp; Nightlife</span><span class="chip">Quinceañeras</span><span class="chip">Graduations</span><span class="chip">Holiday Minis</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">What we shoot</div><h2>Ten ways to tell<br>your story</h2></div>
+      <p>From intimate family portraits to full-day weddings and brand campaigns. Every session is directed, retouched and delivered with a cinematic eye.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">Selected work</div><h2>The portfolio</h2></div>
+      <p>A glimpse across weddings, editorial, portraits and spaces.</p>
+    </div>
+    <div class="grid">
+      <div class="tile t1"><div class="big">W</div><span>Weddings</span></div>
+      <div class="tile t2"><div class="big">F</div><span>Fashion &amp; Editorial</span></div>
+      <div class="tile t3"><div class="big">B</div><span>Birthday &amp; Family</span></div>
+      <div class="tile t4"><div class="big">M</div><span>Modeling</span></div>
+      <div class="tile t5"><div class="big">P</div><span>Product</span></div>
+      <div class="tile t6"><div class="big">C</div><span>Corporate</span></div>
+      <div class="tile t7"><div class="big">R</div><span>Real Estate</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--bg2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="eyebrow">2026 Rate Card</div><h2>Packages &amp; pricing</h2></div>
+      <p>All prices in USD. Pick a category to see its three tiers.</p>
+    </div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <p class="cat-sub serif" id="catSub"></p>
+    <div id="seasons"></div>
+    <div class="plans" id="plans"></div>
+
+    <div class="head" style="margin:72px 0 0">
+      <div><div class="eyebrow">Enhancements &amp; add-ons</div><h2 style="font-size:32px">Tailor any package to your vision</h2></div>
+    </div>
+    <div class="addons" id="addons" style="margin-top:28px"></div>
+    <p class="fine">All prices in USD · 30% retainer secures your date · Travel &amp; accommodation billed at cost</p>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="wrap bookgrid">
+    <div>
+      <div class="eyebrow">Book your session</div>
+      <h2 style="font-size:clamp(32px,4.4vw,52px);font-weight:800;line-height:1.05;margin:10px 0 18px">Let's create something unforgettable</h2>
+      <p class="serif" style="font-size:22px;color:#d9cfbf;margin-bottom:24px">Tell us about your day, your brand or your vision.</p>
+      <div class="contact">
+        <a href="mailto:framesbyombati@gmail.com"><span class="ic">✉</span>framesbyombati@gmail.com</a>
+        <a href="tel:+13466285016"><span class="ic">☏</span>+1 (346) 628-5016</a>
+        <div><span class="ic">◎</span>@framesbyombati</div>
+        <div><span class="ic">⌂</span>www.framesbyombati.com</div>
+      </div>
+      <div class="terms" id="howBook"><b style="color:var(--gold2)">How booking works:</b> pick an open date below and send your request. Gray days are fully booked. Within 24 hours you'll receive a secure invoice for the <b style="color:var(--gold2)">30% retainer</b> (card, Apple Pay or Google Pay); your date is held for 48 hours while it's paid. Travel is quoted separately.</div>
+    </div>
+
+    <form id="form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="booking">
+      <input type="hidden" name="session" id="sessionField">
+      <input type="hidden" name="package" id="packageField">
+      <p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Name<input name="name" required placeholder="Your full name"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@email.com"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567" pattern="[0-9+()\-\s.]{7,}"></label>
+      <label>Best way to reach you<select name="contact"><option>Text message</option><option>Phone call</option><option>Email</option></select></label>
+      <label>Session type<select name="type" id="typeSel"></select></label>
+      <label>Package<select name="pkg" id="pkgSel"></select></label>
+      <label class="full">Location<input name="loc" placeholder="City or venue"></label>
+      <div class="full">
+        <div class="lbl">Choose your date</div>
+        <input type="hidden" name="date" id="dateField">
+        <div id="cal" aria-label="Booking calendar"></div>
+        <p id="calNote" class="fine" style="margin-top:10px"></p>
+      </div>
+      <label class="full">Tell us more<textarea name="msg" placeholder="Number of people, look &amp; feel, add-ons you're interested in…"></textarea></label>
+      <div class="full"><button class="btn solid" type="submit" id="sendBtn" style="width:100%;justify-content:center">Request booking</button>
+        <p id="formErr" style="display:none;color:#f0a07a;font-size:14px;margin-top:10px"></p></div>
+      <div id="done">
+        <b style="color:var(--gold2)" id="doneTitle">Your request is ready to send.</b>
+        <pre id="summary"></pre>
+        <div class="row">
+          <a class="btn solid" id="gmailBtn" href="#" target="_blank" rel="noopener">Send with Gmail</a>
+          <a class="btn ghost" id="outlookBtn" href="#" target="_blank" rel="noopener">Send with Outlook</a>
+          <a class="btn ghost" id="mailBtn" href="#" target="_blank" rel="noopener">Other email app</a>
+          <button class="btn ghost" type="button" id="copyBtn">Copy details</button>
+        </div>
+        <p class="fine" style="margin-top:12px">Pick the email you use. Your request opens ready to send; just press Send. Nothing opening? Tap <b>Copy details</b> and email them to <b>framesbyombati@gmail.com</b>, or text <b>+1 (346) 628-5016</b>.</p>
+      </div>
+      <div id="sent" class="full" style="display:none;background:var(--bg);border:1px solid var(--gold);border-radius:14px;padding:22px">
+        <b style="color:var(--gold2);font-size:20px">✓ Request sent!</b>
+        <p style="margin:10px 0 6px;color:#ddd5c8">Thank you<span id="sentName"></span>. We received your booking request and will confirm your date within 24 hours by <span id="sentVia">text</span>. Then you'll get a secure invoice for the 30% retainer.</p>
+        <pre id="sentSummary" style="white-space:pre-wrap;font-family:var(--sans);font-size:14px;color:var(--mute);margin-top:12px"></pre>
+        <button class="btn ghost" type="button" id="againBtn" style="margin-top:14px">Send another request</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="brand"><span class="mark">F</span>FRAMES BY OMBATI</a>
+    <span>framesbyombati@gmail.com · +1 (346) 628-5016 · @framesbyombati</span>
+    <span>© 2026 Frames by Ombati</span>
+  </div>
+</footer>
+
+<script>
+const CATS = [
+  {id:"family",L:"B",name:"Birthday & Family",sub:"Joyful portraits for the people who matter most",plans:[
+    ["Mini","$180","",["30-min outdoor session","1 outfit / look","10 edited high-res images","Online gallery"]],
+    ["Classic","$320","",["1-hour session","2 outfits / looks","25 edited images","Print release","Online gallery + slideshow"]],
+    ["Premium","$520","",["2-hour session, 2 locations","Up to 4 outfits","50 edited images","10 fine-art prints","USB keepsake box"]]]},
+  {id:"minis",L:"H",name:"Holiday Minis",sub:"Quick themed sessions for every holiday, all year round",seasons:[
+    {name:"Valentine's Day",when:"February",months:[2],desc:"Couples, galentines & love-themed sets",tiers:[
+      ["Love Mini","$85","",["15-minute session","Couple or solo","Romantic themed set","5 edited images"]],
+      ["Sweetheart","$135","",["25-minute session","2 sets (florals + balloons)","10 edited images","Print release"]],
+      ["Galentine's Group","$175","",["30-minute session","Up to 5 friends","15 edited images","Group + individual shots"]]]},
+    {name:"Easter & Spring",when:"March – April",months:[3,4],desc:"Florals, pastels & bluebonnet season",tiers:[
+      ["Bloom Mini","$90","",["15-minute session","Spring floral set","5 edited images","Online gallery in 7 days"]],
+      ["Spring Classic","$140","",["25-minute session","Easter props & basket set","10 edited images","Print release"]],
+      ["Bluebonnet Field","$185","",["30-minute session on location","Up to 6 people","15 edited images","Texas bluebonnet backdrop"]]]},
+    {name:"Mother's Day",when:"May",months:[5],desc:"Moms with kids, grandmas & generations",tiers:[
+      ["Mom & Me","$90","",["15-minute session","Mom + up to 2 kids","6 edited images","Online gallery in 7 days"]],
+      ["Generations","$150","",["25-minute session","3 generations, up to 6 people","12 edited images","Print release"]],
+      ["Full Family","$195","",["30-minute session","Up to 8 people","15 edited images","One 8×10 print included"]]]},
+    {name:"Father's Day",when:"June",months:[6],desc:"Dads, sons & daughters, family portraits",tiers:[
+      ["Dad & Me","$85","",["15-minute session","Dad + up to 2 kids","5 edited images","Online gallery in 7 days"]],
+      ["Dad & Crew","$140","",["25-minute session","Up to 5 people","10 edited images","Print release"]],
+      ["Full Family","$185","",["30-minute session","Up to 8 people","15 edited images","One 8×10 print included"]]]},
+    {name:"4th of July",when:"July",months:[7],desc:"Red, white & blue summer sets",tiers:[
+      ["Firecracker Mini","$80","",["15-minute evening session","Patriotic themed set","5 edited images","Online gallery in 7 days"]],
+      ["Stars & Stripes","$125","",["25-minute session","2 sets incl. sparklers","10 edited images","Print release"]],
+      ["Family Fireworks","$170","",["30-minute session","Up to 8 people","15 edited images","Golden-hour timing"]]]},
+    {name:"Back to School",when:"August",months:[8],desc:"First-day & senior-year portraits",tiers:[
+      ["First Day Mini","$75","",["15-minute session","1 child","5 edited images","Chalkboard name sign"]],
+      ["Class Act","$120","",["25-minute session","Up to 3 siblings","10 edited images","Print release"]],
+      ["Senior Year Starter","$175","",["40-minute session","2 outfits","15 edited images","Yearbook-ready crops"]]]},
+    {name:"Halloween & Fall",when:"September – October",months:[9,10],desc:"Costumes, pumpkins & autumn colour",tiers:[
+      ["Pumpkin Mini","$90","",["15-minute session","Pumpkin & hay-bale set","5 edited images","Online gallery in 7 days"]],
+      ["Costume Classic","$140","",["25-minute session","Costume + fall outfit","10 edited images","Print release"]],
+      ["Fall Family","$190","",["30-minute session","Up to 8 people","15 edited images","Outdoor autumn location"]]]},
+    {name:"Thanksgiving & Christmas",when:"November – December",months:[11,12],desc:"Family cards, matching PJs & festive sets",tiers:[
+      ["Mini","$95","",["15-minute session","Festive themed set","5 edited images","Online gallery in 7 days"]],
+      ["Merry","$145","",["25-minute session","2 sets incl. matching-PJ set","10 edited images","Print release"]],
+      ["Family Max","$195","",["30-minute session","Up to 8 people","15 edited images","5 holiday-card crops"]]]}
+  ]},
+  {id:"quince",L:"Q",name:"Quinceañeras & Graduations",sub:"Milestone portraits and celebrations worth framing",plans:[
+    ["Graduate","$160","",["45-minute session","Cap & gown + 1 outfit","15 edited images","1 location"]],
+    ["Quince Portraits","$350","",["90-minute pre-event shoot","Dress + 1 outfit change","35 edited images","2 locations"]],
+    ["Quince Celebration","$1,100","",["6-hour event coverage","Portraits, ceremony & party","400+ edited images","Sneak peeks within 48 hours"]]]},
+  {id:"fashion",L:"F",name:"Fashion & Editorial",sub:"Magazine-grade visuals for brands and creatives",plans:[
+    ["Lookbook","$450","",["2-hour studio shoot","2 looks","20 retouched images","Commercial usage"]],
+    ["Editorial","$850","",["Half-day shoot","4 looks","45 retouched images","Mood board + direction","Behind-the-scenes reel"]],
+    ["Campaign","$1,400","",["Full-day production","Unlimited looks","80 retouched images","Creative direction","On-set MUA coordination"]]]},
+  {id:"modeling",L:"M",name:"Modeling Portfolio",sub:"Build a portfolio that opens doors",plans:[
+    ["Starter","$250","",["1-hour shoot","2 looks","15 retouched images","Comp card layout"]],
+    ["Agency","$500","",["3-hour shoot","4 looks","30 retouched images","Comp card + digitals","Posing direction"]],
+    ["Pro Book","$900","",["Full-day, 2 locations","Up to 6 looks","60 retouched images","Print-ready portfolio PDF","Comp card design"]]]},
+  {id:"events",L:"E",name:"Events & Nightlife",sub:"Concerts, parties and club nights, delivered fast",plans:[
+    ["Quick Set","$175","",["1-hour coverage","40+ edited images","Instagram-ready crops","Full gallery in 48 hours"]],
+    ["Full Night","$400","",["3-hour coverage","120+ edited images","10 sneak peeks same night","Full gallery in 48 hours"]],
+    ["Headliner","$700","",["5-hour coverage","200+ edited images","Crowd, artist & venue shots","Next-day full gallery"]]]},
+  {id:"product",L:"P",name:"Product & E-commerce",sub:"Clean, conversion-ready product imagery",plans:[
+    ["Catalog","$15","/ image",["Min. 10 images","White / seamless background","Standard retouching","Web-ready exports"]],
+    ["Lifestyle","$45","/ image",["Styled set / model use","Advanced retouching","Social-ready crops","48-hour turnaround"]],
+    ["Brand Day","$1,200","",["Full studio day","Up to 30 hero shots","Lifestyle + flatlay","Director-led art direction"]]]},
+  {id:"corporate",L:"C",name:"Corporate & Branding",sub:"Professional headshots and brand stories",plans:[
+    ["Headshots","$120","/ person",["15-min slot","2 looks","3 retouched images","LinkedIn-ready"]],
+    ["Team Day","$900","",["Up to 15 staff","Group + individual","Branded backdrops","Same-day previews"]],
+    ["Brand Story","$1,800","",["Full-day on-location","Headshots + culture","60 retouched images","Short brand reel"]]]},
+  {id:"realestate",L:"R",name:"Real Estate & Spaces",sub:"Listings that sell faster",plans:[
+    ["Essential","$200","",["Up to 1,500 sq ft","20 HDR images","24-hour delivery","MLS-ready"]],
+    ["Premium","$400","",["Up to 3,500 sq ft","35 HDR images","Twilight exterior","Drone aerials (3 shots)"]],
+    ["Luxury","$750","",["Unlimited sq ft","60 HDR images","Full drone package","Walk-through video reel"]]]},
+  {id:"weddings",L:"W",name:"Weddings",sub:"Cinematic coverage of your once-in-a-lifetime day",plans:[
+    ["Essentials","$1,200","",["6-hour coverage","1 photographer","300+ edited images","Online gallery","Engagement mini-session"]],
+    ["Classic","$2,000","",["10-hour coverage","2 photographers","600+ edited images","Highlight reel (3 min)","Premium album (20 pg)"]],
+    ["Luxury","$3,200","",["Full-day + rehearsal","2 photographers + assistant","1,000+ edited images","Cinematic film (8 min)","Heirloom album + 2 parent copies"]]]}
+];
+const ADDONS=[["Extra hour","$150 / hr"],["Extra outfit","$50"],["Rush editing","$100"],["Printed album","from $200"],
+  ["Highlight reel","$250"],["Drone aerials","$180"],["Makeup artist","from $120"],["Second shooter","$300"]];
+
+const $=s=>document.querySelector(s);
+let current=CATS[0].id;
+const MON=new Date().getMonth()+1;
+const minisCat=CATS.find(c=>c.id==="minis");
+let season=Math.max(0,minisCat.seasons.findIndex(x=>x.months.includes(MON)));
+const num=v=>parseFloat(v.replace(/[^0-9.]/g,""));
+const plansOf=c=>c.seasons?c.seasons[season].tiers:c.plans;
+const fromOf=c=>{ if(!c.seasons) return c.plans[0][1]+(c.plans[0][2]?" "+c.plans[0][2]:"");
+  const all=c.seasons.flatMap(x=>x.tiers.map(t=>num(t[1]))); return "$"+Math.min(...all); };
+
+$("#svc").innerHTML=CATS.map(c=>`<button data-cat="${c.id}"><span class="l">${c.L}</span><div><h3>${c.name}</h3><p>${c.sub}</p><div class="from">From ${fromOf(c)}</div></div></button>`).join("")
+ + `<button data-go="book" class="wide"><span class="l">+</span><div><h3>Custom shoot</h3><p>Something else in mind? Let's build it together.</p><div class="from">Request a quote →</div></div></button>`;
+
+$("#tabs").innerHTML=CATS.map(c=>`<button class="tab" role="tab" data-cat="${c.id}">${c.name}</button>`).join("");
+$("#addons").innerHTML=ADDONS.map(a=>`<div class="add"><b>${a[0]}</b><span>${a[1]}</span></div>`).join("");
+
+function show(id){
+  current=id; const c=CATS.find(x=>x.id===id);
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.cat===id));
+  $("#catSub").textContent=c.seasons?`${c.sub} · now showing ${c.seasons[season].name}`:c.sub;
+  $("#seasons").innerHTML=c.seasons?`<h5>Pick your season to see its packages</h5><div class="seas">${
+    c.seasons.map((x,i)=>`<button type="button" class="sea ${x.months.includes(MON)?"now":""} ${i===season?"sel":""}" data-season="${i}">
+      <b>${x.name}</b><i>${x.when} · from ${x.tiers[0][1]}</i><span>${x.desc}</span></button>`).join("")}</div>`:"";
+  $("#plans").innerHTML=plansOf(c).map((p,i)=>`<div class="plan ${i===1?"hot":""}">${i===1?'<span class="badge">MOST LOVED</span>':""}
+     <h4>${p[0]}</h4><div class="price">${p[1]} <small>${p[2]}</small></div>
+     <ul>${p[3].map(f=>`<li>${f}</li>`).join("")}</ul>
+     <button class="btn ${i===1?"solid":"ghost"}" data-pick="${c.id}|${c.seasons?season:""}|${p[0]}">Choose ${p[0]}</button></div>`).join("");
+}
+show(current);
+
+const typeSel=$("#typeSel"),pkgSel=$("#pkgSel");
+typeSel.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join("")+`<option value="custom">Custom / other</option>`;
+function fillPkgs(){const c=CATS.find(x=>x.id===typeSel.value);
+  if(!c){pkgSel.innerHTML="<option>Custom quote</option>";return;}
+  const opt=(p,v,label)=>`<option value="${v}">${label} — ${p[1]}${p[2]?" "+p[2]:""}</option>`;
+  pkgSel.innerHTML=(c.seasons
+    ? c.seasons.map((x,si)=>`<optgroup label="${x.name} (${x.when})">${x.tiers.map(p=>opt(p,si+"|"+p[0],x.name+" · "+p[0])).join("")}</optgroup>`).join("")
+    : c.plans.map(p=>opt(p,"|"+p[0],p[0])).join(""))+"<option value=\"\">Not sure yet</option>";
+  if(window.calReady) renderCal();}
+typeSel.onchange=fillPkgs; pkgSel.onchange=()=>{ if(window.calReady) renderCal(); }; fillPkgs();
+/* ---------- AVAILABILITY CALENDAR ----------
+   Reads /api/availability (Netlify Function). Days with 3 bookings show gray.
+   Full-day packages (weddings, etc.) need an empty day. */
+var FULL_DAY={weddings:[0,1,2],quince:[2],fashion:[2],modeling:[2],product:[2],corporate:[2]};
+var avail={capacity:3,days:{},minDate:"",maxDate:"",online:false}, calMonth="", picked="";
+var chicagoToday=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Chicago"}).format(new Date());
+var addD=(d,n)=>{const t=new Date(d+"T00:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10);};
+var niceDate=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+function currentTier(){
+  const c=CATS.find(x=>x.id===typeSel.value); const [si,name]=(pkgSel.value||"").split("|");
+  if(!c||!name) return -1;
+  return (c.seasons?c.seasons[+si].tiers:c.plans).findIndex(t=>t[0]===name);
+}
+var needed=()=>(FULL_DAY[typeSel.value]||[]).includes(currentTier())?avail.capacity:1;
+async function fetchT(url,opts={},ms=12000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);
+  try{return await fetch(url,{...opts,signal:c.signal});}finally{clearTimeout(t);}}
+async function loadAvail(){
+  try{ const r=await fetchT("/api/availability",{cache:"no-store"},8000); if(!r.ok) throw 0;
+       const j=await r.json(); avail={capacity:j.capacity,days:j.days||{},minDate:j.minDate,maxDate:j.maxDate,online:true}; }
+  catch(e){ const t=chicagoToday(); avail={capacity:3,days:{},minDate:addD(t,2),maxDate:addD(t,365),online:false}; }
+  renderCal();
+}
+function renderCal(){
+  if(!avail.minDate){const t=chicagoToday();avail.minDate=addD(t,2);avail.maxDate=addD(t,365);}
+  if(!calMonth) calMonth=(picked||avail.minDate).slice(0,7);
+  const [y,m]=calMonth.split("-").map(Number), need=needed(), cap=avail.capacity;
+  const startDow=new Date(Date.UTC(y,m-1,1)).getUTCDay(), nDays=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const title=new Date(Date.UTC(y,m-1,1)).toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"});
+  const ok=d=>d>=avail.minDate&&d<=avail.maxDate&&(cap-(avail.days[d]||0))>=need;
+  if(picked&&!ok(picked)){picked="";$("#dateField").value="";}
+  let cells="";
+  for(let i=0;i<startDow;i++) cells+="<span></span>";
+  for(let d=1;d<=nDays;d++){
+    const ds=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`, left=cap-(avail.days[ds]||0);
+    let cls="", tag="", dis=false, tip="";
+    if(ds<avail.minDate||ds>avail.maxDate){cls="past";dis=true;}
+    else if(left<=0){cls="full";dis=true;tag="Full";tip="Fully booked";}
+    else if(left<need){cls="full";dis=true;tag="Booked";tip="Not available for full-day packages";}
+    else if(left===1&&cap>1){tag="1 left";}
+    if(ds===picked) cls+=" sel";
+    cells+=`<button type="button" class="cd ${cls}" data-d="${ds}" ${dis?"disabled":""} title="${tip}">${d}${tag?`<small>${tag}</small>`:""}</button>`;
+  }
+  const prevOk=calMonth>avail.minDate.slice(0,7), nextOk=calMonth<avail.maxDate.slice(0,7);
+  $("#cal").innerHTML=`<div class="cal-head"><button type="button" class="cal-nav" data-m="-1" ${prevOk?"":"disabled"} aria-label="Previous month">‹</button>
+    <b>${title}</b><button type="button" class="cal-nav" data-m="1" ${nextOk?"":"disabled"} aria-label="Next month">›</button></div>
+    <div class="cal-grid">${["S","M","T","W","T","F","S"].map(x=>`<div class="cal-dow">${x}</div>`).join("")}${cells}</div>
+    <div class="cal-legend"><span><i style="background:var(--card)"></i>Open</span><span><i style="background:var(--gold);border-color:var(--gold)"></i>Your pick</span><span><i style="background:#26231f"></i>Fully booked</span></div>`;
+  $("#calNote").innerHTML=picked?`Selected: <b style="color:var(--gold2)">${niceDate(picked)}</b>`
+    :(avail.online?"Tap an open day. Gray days are fully booked."+(need>1?" Full-day packages need a completely open day.":"")
+                  :"Tap your preferred day.");
+}
+$("#cal").addEventListener("click",e=>{
+  const nav=e.target.closest(".cal-nav"); if(nav){const [y,m]=calMonth.split("-").map(Number);const t=new Date(Date.UTC(y,m-1+(+nav.dataset.m),1));
+    calMonth=t.toISOString().slice(0,7);renderCal();return;}
+  const b=e.target.closest(".cd"); if(!b||b.disabled) return;
+  picked=b.dataset.d; $("#dateField").value=picked; renderCal();
+});
+window.calReady=true; renderCal(); loadAvail();
+
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-season],[data-cat],[data-pick],[data-go]"); if(!t) return;
+  if(t.dataset.season!==undefined){season=+t.dataset.season;show("minis");
+     if(innerWidth<900) $("#plans").scrollIntoView({behavior:"smooth",block:"start"});return;}
+  if(t.dataset.pick){const [cat,si,name]=t.dataset.pick.split("|");typeSel.value=cat;fillPkgs();
+     pkgSel.value=si+"|"+name;
+     $("#book").scrollIntoView({behavior:"smooth"});return;}
+  if(t.dataset.go){$("#"+t.dataset.go).scrollIntoView({behavior:"smooth"});return;}
+  show(t.dataset.cat);
+  if(t.closest("#svc")) $("#pricing").scrollIntoView({behavior:"smooth"});
+});
+
+$("#menuBtn").onclick=()=>$("#links").classList.toggle("open");
+document.querySelectorAll("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+
+$("#form").addEventListener("submit",async e=>{
+  e.preventDefault(); const form=e.target; const f=new FormData(form);
+  const err=$("#formErr"); err.style.display="none";
+  if(!$("#dateField").value){ $("#calNote").innerHTML='<b style="color:#f0a07a">Please tap a date on the calendar.</b>';
+    $("#cal").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  const typeName=typeSel.options[typeSel.selectedIndex].text;
+  const pkgText=pkgSel.selectedIndex>=0?pkgSel.options[pkgSel.selectedIndex].text:"";
+  const dateNice=niceDate(f.get("date"));
+  const text=`Booking request — Frames by Ombati
+Name: ${f.get("name")}
+Email: ${f.get("email")}
+Phone: ${f.get("phone")}
+Prefers: ${f.get("contact")}
+Session: ${typeName}
+Package: ${pkgText}
+Date: ${dateNice}
+Location: ${f.get("loc")||"TBD"}
+
+${f.get("msg")||""}`;
+  $("#summary").textContent=text;
+  const TO="framesbyombati@gmail.com", su=encodeURIComponent("Booking request: "+typeName+" on "+dateNice), bd=encodeURIComponent(text);
+  $("#gmailBtn").href="https://mail.google.com/mail/?view=cm&fs=1&to="+TO+"&su="+su+"&body="+bd;
+  $("#outlookBtn").href="https://outlook.live.com/mail/0/deeplink/compose?to="+TO+"&subject="+su+"&body="+bd;
+  $("#mailBtn").href="mailto:"+TO+"?subject="+su+"&body="+bd;
+  $("#copyBtn").textContent="Copy details";
+  $("#sessionField").value=typeName; $("#packageField").value=pkgText;
+
+  const btn=$("#sendBtn"); btn.disabled=true; btn.textContent="Sending…";
+  const done=()=>{btn.disabled=false;btn.textContent="Request booking";};
+
+  // 1) Reserve the spot (Netlify Function keeps the 3-per-day count)
+  let booked=false;
+  try{
+    const r=await fetchT("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      name:f.get("name"),email:f.get("email"),phone:f.get("phone"),contact:f.get("contact"),
+      category:typeSel.value,tier:currentTier(),session:typeName,package:pkgText,date:f.get("date"),
+      location:f.get("loc"),message:f.get("msg"),"bot-field":f.get("bot-field")||""})});
+    if(r.status===409){ done(); picked=""; $("#dateField").value=""; await loadAvail();
+      $("#calNote").innerHTML=`<b style="color:#f0a07a">Sorry, ${dateNice} just filled up. Please pick another day.</b>`;
+      $("#cal").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    if(r.status===400){ done(); err.textContent=(await r.json()).error||"Please check the form."; err.style.display="block"; return; }
+    booked=r.ok;
+  }catch(x){ booked=false; }
+
+  // 2) Email notification to you (Netlify Forms)
+  let emailed=false;
+  try{ const r=await fetchT("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+      body:new URLSearchParams(new FormData(form)).toString()}); emailed=r.ok; }catch(x){ emailed=false; }
+  done();
+
+  if(booked||emailed){
+    $("#done").style.display="none";
+    $("#sentName").textContent=f.get("name")?", "+String(f.get("name")).split(" ")[0]:"";
+    $("#sentVia").textContent={"Text message":"text","Phone call":"phone call","Email":"email"}[f.get("contact")]||"text";
+    $("#sentSummary").textContent=text;
+    form.querySelectorAll("label,.full:not(#sent)").forEach(el=>el.style.display="none");
+    $("#sent").style.display="block"; $("#sent").scrollIntoView({behavior:"smooth",block:"center"});
+    if(booked) loadAvail();
+    return;
+  }
+  // 3) Fallback: let the customer send it by email
+  $("#doneTitle").textContent="Almost done: send your request by email";
+  $("#done").style.display="block"; $("#done").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("#againBtn").onclick=()=>{const form=$("#form"); form.reset(); picked=""; $("#dateField").value=""; fillPkgs();
+  form.querySelectorAll("label,.full").forEach(el=>el.style.display=""); $("#sent").style.display="none"; $("#done").style.display="none";};
+$("#copyBtn").onclick=async()=>{const t="To: framesbyombati@gmail.com\n\n"+$("#summary").textContent;
+  try{await navigator.clipboard.writeText(t);$("#copyBtn").textContent="Copied ✓"}
+  catch(err){const r=document.createRange();r.selectNodeContents($("#summary"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+    $("#copyBtn").textContent="Text selected: copy it"}};
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookings · Frames by Ombati</title>
+<style>
+  :root{--bg:#0d0c0b;--card:#1b1916;--line:#2c2823;--gold:#d6a74e;--gold2:#f0cf86;--ink:#f4efe6;--mute:#9b9287}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px;max-width:760px;margin:0 auto}
+  h1{font-size:22px;margin-bottom:4px} h2{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:28px 0 12px}
+  .mute{color:var(--mute);font-size:13px}
+  input,button{font:inherit}
+  input{background:#151311;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px}
+  button{cursor:pointer;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 14px;font-weight:600;font-size:13px}
+  button.solid{background:var(--gold);color:var(--bg)}
+  button.red{border-color:#b9614a;color:#f0a07a}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .day{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  .dayhead{display:flex;justify-content:space-between;padding:10px 14px;background:#151311;font-weight:700}
+  .bk{padding:12px 14px;border-top:1px solid var(--line)}
+  .bk.cancelled{opacity:.45}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px}
+  .tag.pending{color:var(--gold2);border-color:var(--gold)} .tag.confirmed{color:#8fd19e;border-color:#3f7a4c}
+  a{color:var(--gold2)}
+  #msg{margin-top:10px;font-size:14px;color:#f0a07a}
+</style>
+</head>
+<body>
+  <h1>Bookings</h1>
+  <p class="mute">Private page for Frames by Ombati. Each day holds 3 bookings; full-day packages use the whole day.</p>
+
+  <div class="row" style="margin-top:16px">
+    <input id="key" type="password" placeholder="Admin key" style="flex:1;min-width:180px">
+    <button class="solid" id="open">Open</button>
+    <button id="refresh">Refresh</button>
+  </div>
+  <p id="msg"></p>
+
+  <h2>Days off</h2>
+  <div class="row">
+    <input id="blockDate" type="date">
+    <button id="blockBtn">Block this day</button>
+  </div>
+  <div id="blocked" class="row" style="margin-top:10px"></div>
+
+  <h2>Upcoming bookings</h2>
+  <div id="list"><p class="mute">Enter your admin key to load bookings.</p></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nice=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+let KEY=""; try{KEY=sessionStorage.getItem("fbo-admin")||"";}catch(e){}
+$("#key").value=KEY;
+
+async function api(method,body){
+  const r=await fetch("/api/admin",{method,headers:{"x-admin-key":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({error:"Unexpected response"}));
+  if(!r.ok) throw new Error(j.error||"Error "+r.status);
+  return j;
+}
+async function load(){
+  $("#msg").textContent="";
+  try{
+    const {bookings,blocked}=await api("GET");
+    $("#blocked").innerHTML=blocked.length?blocked.map(d=>`<span class="tag" style="padding:6px 10px">${nice(d)} <a href="#" data-unblock="${d}">unblock</a></span>`).join(""):'<span class="mute">No days blocked.</span>';
+    const byDay={}; bookings.forEach(b=>(byDay[b.date]=byDay[b.date]||[]).push(b));
+    const days=Object.keys(byDay).sort();
+    $("#list").innerHTML=days.length?days.map(d=>{
+      const used=byDay[d].filter(b=>b.status!=="cancelled").reduce((n,b)=>n+b.weight,0);
+      return `<div class="day"><div class="dayhead"><span>${nice(d)}</span><span class="mute">${Math.min(used,3)}/3 booked</span></div>${
+        byDay[d].map(b=>`<div class="bk ${b.status}">
+          <div><b>${esc(b.name)}</b><span class="tag ${b.status}">${b.status.toUpperCase()}</span></div>
+          <div class="mute">${esc(b.session)} · ${esc(b.package)}${b.weight>1?" · full day":""}</div>
+          <div style="margin:6px 0"><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> · <a href="sms:${esc(b.phone)}">text</a> · <a href="mailto:${esc(b.email)}">${esc(b.email)}</a> · prefers ${esc(b.contact)}</div>
+          ${b.location?`<div class="mute">📍 ${esc(b.location)}</div>`:""}${b.message?`<div style="margin-top:4px">${esc(b.message)}</div>`:""}
+          <div class="row" style="margin-top:8px">${b.status==="cancelled"
+            ?`<button data-act="restore" data-id="${b.id}">Restore</button>`
+            :`${b.status!=="confirmed"?`<button class="solid" data-act="confirm" data-id="${b.id}">Mark confirmed</button>`:""}<button class="red" data-act="cancel" data-id="${b.id}">Cancel (frees the spot)</button>`}</div>
+        </div>`).join("")}</div>`;}).join(""):'<p class="mute">No upcoming bookings yet.</p>';
+  }catch(e){ $("#msg").textContent=e.message; }
+}
+$("#open").onclick=()=>{KEY=$("#key").value.trim(); try{sessionStorage.setItem("fbo-admin",KEY);}catch(e){} load();};
+$("#refresh").onclick=load;
+$("#blockBtn").onclick=async()=>{const d=$("#blockDate").value; if(!d) return;
+  try{await api("POST",{action:"block",date:d}); $("#blockDate").value=""; load();}catch(e){$("#msg").textContent=e.message;}};
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]"), u=e.target.closest("[data-unblock]");
+  try{
+    if(b){ if(b.dataset.act==="cancel"&&!confirm("Cancel this booking and free the spot?")) return;
+      await api("POST",{action:b.dataset.act,id:b.dataset.id}); load(); }
+    if(u){ e.preventDefault(); await api("POST",{action:"unblock",date:u.dataset.unblock}); load(); }
+  }catch(err){ $("#msg").textContent=err.message; }
+});
+if(KEY) load();
+</script>
+</body>
+</html>
